@@ -6,6 +6,8 @@ Release notes are also published on
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-06
+
 ### Docs
 
 - README: plain "Features" list with a status line, POSIX placeholder paths
