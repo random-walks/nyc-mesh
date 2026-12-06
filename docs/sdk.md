@@ -16,7 +16,7 @@ manifest = pipeline.build_study_area_manifest(
     study_area_name="lower-manhattan-skyline",
     bbox=pipeline.DEFAULT_STUDY_AREAS["lower-manhattan-skyline"],
     cache_dir=Path("cache/lower-manhattan"),
-    citygml_path=Path("C:/path/to/DA_WISE_GML.zip"),
+    citygml_path=Path("path/to/DA_WISE_GML.zip"),
 )
 print(manifest.footprints_source)
 ```
@@ -32,7 +32,7 @@ from pathlib import Path
 from nyc_mesh import models, pipeline
 
 features = pipeline.extract_citygml_buildings(
-    Path("C:/path/to/DA_WISE_GML.zip"),
+    Path("path/to/DA_WISE_GML.zip"),
     bbox=models.BoundingBox(
         min_lat=40.70,
         min_lon=-74.02,
@@ -53,7 +53,7 @@ from pathlib import Path
 from nyc_mesh import pipeline
 
 output_path = pipeline.export_citygml_geojson(
-    Path("C:/path/to/DA_WISE_GML.zip"),
+    Path("path/to/DA_WISE_GML.zip"),
     Path("buildings.geojson"),
 )
 print(output_path)
@@ -67,7 +67,7 @@ from pathlib import Path
 from nyc_mesh import pipeline
 
 output_path = pipeline.export_citygml_geoparquet(
-    Path("C:/path/to/DA_WISE_GML.zip"),
+    Path("path/to/DA_WISE_GML.zip"),
     Path("buildings.parquet"),
 )
 print(output_path)

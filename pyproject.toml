@@ -53,10 +53,9 @@ nyc-mesh = "nyc_mesh.cli:main"
 [project.urls]
 Homepage = "https://github.com/random-walks/nyc-mesh"
 "Documentation" = "https://nyc-mesh.readthedocs.io/"
-Portfolio = "https://blaiseab.com/"
+Portfolio = "https://blaiseoss.com/"
 "Bug Tracker" = "https://github.com/random-walks/nyc-mesh/issues"
-Discussions = "https://github.com/random-walks/nyc-mesh/discussions"
-Changelog = "https://github.com/random-walks/nyc-mesh/releases"
+Changelog = "https://nyc-mesh.readthedocs.io/en/latest/changelog/"
 
 
 [dependency-groups]
