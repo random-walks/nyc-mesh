@@ -14,7 +14,9 @@ updates:
   # manual audit. Minor/patch bumps are grouped into one monthly PR; majors
   # still arrive individually so they get a proper look.
   - package-ecosystem: "uv"
-    directory: "/"
+    directories:
+      - "/"
+      - "/examples/*"
     schedule:
       interval: "monthly"
     groups:
