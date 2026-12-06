@@ -7,14 +7,15 @@
 
 Python toolkit for converting NYC open 3D source data into web-ready geodata.
 
-Authored by [Blaise Albis-Burdige](https://blaiseab.com/).
+Authored by [Blaise Albis-Burdige](https://blaiseoss.com/).
 
 `nyc-mesh` focuses on the messy middle between raw public CityGML releases and
 practical outputs for browsers, notebooks, and reproducible analysis workflows.
 
-## What ships in the current line
+## Features
 
-The current package now includes a real official-data workflow:
+Status: early stage (Beta classifier, 0.x API). The workflow below runs on
+official NYC data today; expect interface changes before 1.0.
 
 - load local or zip-wrapped official CityGML, LiDAR, DEM, and footprint inputs
 - fetch official PLUTO and building-footprint context for a chosen study-area
@@ -44,24 +45,25 @@ This package aims to make the first useful workflow feel like:
 Install:
 
 ```bash
-pip install nyc-mesh
+uv add nyc-mesh
+# or: pip install nyc-mesh
 ```
 
 Export GeoJSON from a real CityGML source:
 
 ```bash
-nyc-mesh export-geojson --input "C:/path/to/DA_WISE_GML.zip" --output buildings.geojson
+nyc-mesh export-geojson --input path/to/DA_WISE_GML.zip --output buildings.geojson
 ```
 
 ## Examples
 
-`examples/` now follows the same self-contained project pattern used by
-`nyc311`. Start with:
+Each folder under `examples/` is a self-contained uv project (the same pattern
+as `nyc311`):
 
-- `examples/quickstart-citygml/`
-- `examples/landmark-3d-stack/`
-- `examples/building-height-analysis/`
-- `examples/example-template/`
+- [`quickstart-citygml/`](https://github.com/random-walks/nyc-mesh/tree/main/examples/quickstart-citygml)
+- [`landmark-3d-stack/`](https://github.com/random-walks/nyc-mesh/tree/main/examples/landmark-3d-stack)
+- [`building-height-analysis/`](https://github.com/random-walks/nyc-mesh/tree/main/examples/building-height-analysis)
+- [`example-template/`](https://github.com/random-walks/nyc-mesh/tree/main/examples/example-template)
 
 ## Python example
 
@@ -71,7 +73,7 @@ from pathlib import Path
 from nyc_mesh import models, pipeline
 
 pipeline.export_citygml_geojson(
-    Path("C:/path/to/DA_WISE_GML.zip"),
+    Path("path/to/DA_WISE_GML.zip"),
     Path("buildings.geojson"),
     bbox=models.BoundingBox(
         min_lat=40.70,
@@ -88,7 +90,7 @@ The official-data workflow is intentionally opinionated:
 
 - large CityGML / DEM / LiDAR archives stay out of git and are treated as local
   cache assets
-- only buildings with `bldg:measuredHeight`
+- only buildings with `bldg:measuredHeight` are extracted
 - source coordinates are treated as `EPSG:2263`
 - outputs are reprojected to `EPSG:4326`
 - optional clipping uses a WGS84 bounding box
@@ -133,8 +135,6 @@ MIT.
 <!-- prettier-ignore-start -->
 [actions-badge]:            https://github.com/random-walks/nyc-mesh/actions/workflows/ci.yml/badge.svg
 [actions-link]:             https://github.com/random-walks/nyc-mesh/actions
-[github-discussions-badge]: https://img.shields.io/static/v1?label=Discussions&message=Ask&color=blue&logo=github
-[github-discussions-link]:  https://github.com/random-walks/nyc-mesh/discussions
 [pypi-link]:                https://pypi.org/project/nyc-mesh/
 [pypi-platforms]:           https://img.shields.io/pypi/pyversions/nyc-mesh
 [pypi-version]:             https://img.shields.io/pypi/v/nyc-mesh

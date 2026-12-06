@@ -3,7 +3,7 @@
 `nyc-mesh` is a Python toolkit for turning NYC open 3D source data into
 web-ready geodata.
 
-Authored by [Blaise Albis-Burdige](https://blaiseab.com/).
+Authored by [Blaise Albis-Burdige](https://blaiseoss.com/).
 
 It focuses on the messy middle between raw public files and practical outputs
 for notebooks, browsers, and spatial analysis workflows.
